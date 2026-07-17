@@ -1,10 +1,18 @@
 package states;
 
+import components.InventorySlot;
 import components.Product;
 import interfaces.VendingMachineState;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
 import main.VendingMachine;
 
-public class DispenseItem implements VendingMachineState{
+public class CollectMoney implements VendingMachineState{
+    private InventorySlot slot;
+
+    public CollectMoney(InventorySlot slot) {
+        this.slot = slot;
+    }
 
     @Override
     public void insertProduct(VendingMachine vendingMachine, int slot, Product product, int quantity) {
@@ -19,21 +27,21 @@ public class DispenseItem implements VendingMachineState{
     }
 
     @Override
-    public void collectMoney(VendingMachine vendingMachine, int money) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'collectMoney'");
+    public void collectMoney(VendingMachine vendingMachine) {
+        int money = 0;
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        try {
+            money += Integer.parseInt(br.readLine().trim());
+        } catch (Exception e) {
+            IO.println("Invalid Money");
+        }
+        vendingMachine.setState(new Dispense(this.slot, money));
     }
 
     @Override
-    public void dispenseProduct(VendingMachine vendingMachine, String productCode) {
+    public void dispense(VendingMachine vendingMachine) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'dispenseProduct'");
-    }
-
-    @Override
-    public void dispenseChange(VendingMachine vendingMachine) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'dispenseChange'");
+        throw new UnsupportedOperationException("Unimplemented method 'dispense'");
     }
 
     @Override
@@ -41,4 +49,5 @@ public class DispenseItem implements VendingMachineState{
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'cancelTransaction'");
     }
+
 }

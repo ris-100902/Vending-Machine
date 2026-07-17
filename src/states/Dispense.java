@@ -4,9 +4,13 @@ import components.Product;
 import interfaces.VendingMachineState;
 import main.VendingMachine;
 
-public class DispenseChange implements VendingMachineState{
+public class Dispense implements VendingMachineState{
+    private int moneyInMachine = 0;
+    public Dispense(int money) {
+        this.moneyInMachine += money;
+    }
 
-    @Override
+  @Override
     public void insertProduct(VendingMachine vendingMachine, int slot, Product product, int quantity) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'insertProduct'");
@@ -19,21 +23,15 @@ public class DispenseChange implements VendingMachineState{
     }
 
     @Override
-    public void collectMoney(VendingMachine vendingMachine, int money) {
+    public void collectMoney(VendingMachine vendingMachine) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'collectMoney'");
     }
 
     @Override
-    public void dispenseProduct(VendingMachine vendingMachine, String productCode) {
+    public void dispense(VendingMachine vendingMachine) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'dispenseProduct'");
-    }
-
-    @Override
-    public void dispenseChange(VendingMachine vendingMachine) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'dispenseChange'");
     }
 
     @Override

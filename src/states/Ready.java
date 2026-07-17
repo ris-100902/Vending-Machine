@@ -3,6 +3,8 @@ package states;
 import components.InventorySlot;
 import components.Product;
 import interfaces.VendingMachineState;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
 import main.VendingMachine;
 
 public class Ready implements VendingMachineState{
@@ -20,26 +22,29 @@ public class Ready implements VendingMachineState{
 
     @Override
     public void selectProduct(VendingMachine machine) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'selectProduct'");
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        IO.println("Input your chosen slot");
+        try {
+            InventorySlot chosenSlot = VendingMachine.getInventory().get(Integer.valueOf(br.readLine().trim()));
+            if (chosenSlot.isEmpty()) {
+                throw new Exception("Slot empty");
+            }
+            machine.setState(new CollectMoney(chosenSlot));
+        }  catch (Exception e) {
+            IO.println("Excpetion : " + e.getMessage());
+        }
     }
 
     @Override
-    public void collectMoney(VendingMachine machine, int money) {
+    public void collectMoney(VendingMachine machine) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'collectMoney'");
     }
 
     @Override
-    public void dispenseProduct(VendingMachine machine, String productCode) {
+    public void dispense(VendingMachine machine) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'dispenseProduct'");
-    }
-
-    @Override
-    public void dispenseChange(VendingMachine machine) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'dispenseChange'");
     }
 
     @Override
